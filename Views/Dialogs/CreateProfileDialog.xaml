@@ -1,0 +1,44 @@
+<Window x:Class="NexusTrainer.Views.Dialogs.CreateProfileDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новый профиль" Height="360" Width="480"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <Border CornerRadius="4" Background="{DynamicResource BgBaseBrush}"
+            BorderBrush="{DynamicResource AccentCyanBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Height="36" Background="{DynamicResource BgPanelBrush}" MouseLeftButtonDown="Drag">
+                <TextBlock Text="◈  СОЗДАНИЕ ПРОФИЛЯ" Margin="14,0"
+                           FontFamily="{DynamicResource HeaderFont}" FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource AccentCyanBrush}" />
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="20,16">
+                <TextBlock Text="Название" Style="{StaticResource CaptionText}" />
+                <TextBox x:Name="NameBox" Margin="0,6,0,14" Text="Новая игра" />
+
+                <TextBlock Text="Имя процесса (напр. game.exe)" Style="{StaticResource CaptionText}" />
+                <TextBox x:Name="ProcBox" Margin="0,6,0,14" Text="game.exe" />
+
+                <TextBlock Text="Символ-иконка" Style="{StaticResource CaptionText}" />
+                <TextBox x:Name="GlyphBox" Margin="0,6,0,14" Text="◈" />
+
+                <TextBlock Text="Теги (через запятую)" Style="{StaticResource CaptionText}" />
+                <TextBox x:Name="TagsBox" Margin="0,6,0,0" Text="RPG, Singleplayer" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,0,20,16">
+                <Button Content="ОТМЕНА" Margin="0,0,10,0" Click="CancelClick" />
+                <Button Content="СОЗДАТЬ" Style="{StaticResource AccentButton}" Click="CreateClick" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

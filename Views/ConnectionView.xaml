@@ -1,0 +1,174 @@
+<UserControl x:Class="NexusTrainer.Views.ConnectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style TargetType="Border" x:Key="Panel">
+            <Setter Property="Background" Value="{DynamicResource BgPanelBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="24,12,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Поиск + кнопки -->
+        <Border Grid.Row="0" Style="{StaticResource Panel}" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"
+                         Height="34" VerticalContentAlignment="Center" FontSize="13">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox" BasedOn="{StaticResource HudTextBox}">
+                            <Setter Property="Tag" Value="🔍 Поиск процесса по имени / PID..." />
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
+                    <Button Content="ОБНОВИТЬ" Command="{Binding RefreshCommand}" Margin="0,0,8,0" />
+                    <Button Content="ПОДКЛЮЧИТЬСЯ" Style="{StaticResource AccentButton}"
+                            Command="{Binding ConnectCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Список процессов -->
+        <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Height="30" Background="{DynamicResource BgPanelElevBrush}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="ПРОЦЕСС" Margin="14,0" VerticalAlignment="Center"
+                               FontFamily="{DynamicResource HeaderFont}" FontSize="11"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="PID" VerticalAlignment="Center"
+                               FontFamily="{DynamicResource HeaderFont}" FontSize="11"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" Text="ПАМЯТЬ" VerticalAlignment="Center"
+                               FontFamily="{DynamicResource HeaderFont}" FontSize="11"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" Text="ОКНО" VerticalAlignment="Center"
+                               FontFamily="{DynamicResource HeaderFont}" FontSize="11"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Grid>
+
+                <ListView ItemsSource="{Binding ProcessesView}"
+                          SelectedItem="{Binding Selected}"
+                          Background="Transparent" BorderThickness="0">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListViewItem">
+                                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                Padding="0" BorderBrush="{DynamicResource BorderBrush}"
+                                                BorderThickness="0,0,0,1">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#1500D4FF" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#3300D4FF" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Height="34">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="100" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="2*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="14,0">
+                                    <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentCyanBrush}"
+                                             Margin="0,0,10,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center"
+                                               FontFamily="{DynamicResource BodyFont}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding Pid}" VerticalAlignment="Center"
+                                           FontFamily="{DynamicResource MonoFont}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="2" Text="{Binding MemoryFormatted}" VerticalAlignment="Center"
+                                           FontFamily="{DynamicResource MonoFont}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="3" Text="{Binding Title}" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </DockPanel>
+        </Border>
+
+        <!-- Последние игры -->
+        <Border Grid.Row="2" Style="{StaticResource Panel}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="ПОСЛЕДНИЕ ИГРЫ"
+                           FontFamily="{DynamicResource HeaderFont}" FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,10" />
+
+                <ItemsControl ItemsSource="{Binding RecentGames}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="180" Height="80" Margin="0,0,10,0"
+                                    Background="{DynamicResource BgPanelElevBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="3" Cursor="Hand">
+                                <Border.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick"
+                                                  Command="{Binding DataContext.ConnectToRecentCommand,
+                                                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                  CommandParameter="{Binding}" />
+                                </Border.InputBindings>
+                                <Grid Margin="12,10">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding IconGlyph}" FontSize="20"
+                                                   Foreground="{DynamicResource AccentCyanBrush}" />
+                                        <TextBlock Text="{Binding Name}" FontSize="12" Margin="0,4,0,0"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding ProcessName}" FontSize="10"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   FontFamily="{DynamicResource MonoFont}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

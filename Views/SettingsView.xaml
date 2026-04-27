@@ -1,0 +1,90 @@
+<UserControl x:Class="NexusTrainer.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24,12,24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- ИНТЕРФЕЙС -->
+            <Border Grid.Row="0" Background="{DynamicResource BgPanelBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    CornerRadius="4" Padding="18" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="ИНТЕРФЕЙС" Style="{StaticResource SectionHeader}" />
+                    <CheckBox Content="Включить анимации" IsChecked="{Binding Settings.AnimationsEnabled}" Margin="0,4" />
+                    <CheckBox Content="Сканирующая линия на главном экране" IsChecked="{Binding Settings.ShowScanline}" Margin="0,4" />
+
+                    <TextBlock Text="Масштаб интерфейса" Style="{StaticResource CaptionText}" Margin="0,10,0,4" />
+                    <Slider Value="{Binding Settings.UiScale}" Minimum="0.8" Maximum="1.5" SmallChange="0.05" />
+
+                    <TextBlock Text="Акцентный цвет (HEX)" Style="{StaticResource CaptionText}" Margin="0,10,0,4" />
+                    <TextBox Text="{Binding Settings.AccentColor}" />
+                </StackPanel>
+            </Border>
+
+            <!-- БЕЗОПАСНОСТЬ -->
+            <Border Grid.Row="1" Background="{DynamicResource BgPanelBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    CornerRadius="4" Padding="18" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="БЕЗОПАСНОСТЬ" Style="{StaticResource SectionHeader}" />
+                    <CheckBox Content="Stealth-режим (скрытый процесс)" IsChecked="{Binding Settings.StealthMode}" Margin="0,4" />
+                    <CheckBox Content="Скрыть из панели задач" IsChecked="{Binding Settings.HideFromTaskbar}" Margin="0,4" />
+                    <CheckBox Content="Рандомизировать имя процесса" IsChecked="{Binding Settings.RandomizeProcessName}" Margin="0,4" />
+
+                    <TextBlock Margin="0,14,0,0" Foreground="{DynamicResource AccentOrangeBrush}"
+                               FontSize="11" TextWrapping="Wrap">
+                        ⚠  Инструмент предназначен только для ОФФЛАЙН одиночных игр. Не используйте в онлайн-играх — риск бана и нарушения EULA.
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- ПРОИЗВОДИТЕЛЬНОСТЬ -->
+            <Border Grid.Row="2" Background="{DynamicResource BgPanelBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    CornerRadius="4" Padding="18" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="ПРОИЗВОДИТЕЛЬНОСТЬ" Style="{StaticResource SectionHeader}" />
+
+                    <TextBlock Text="Интервал сканирования процессов (сек)" Style="{StaticResource CaptionText}" Margin="0,4" />
+                    <Slider Value="{Binding Settings.ScanIntervalSeconds}" Minimum="1" Maximum="10" SmallChange="1" />
+
+                    <TextBlock Text="Частота опроса памяти (мс)" Style="{StaticResource CaptionText}" Margin="0,10,0,4" />
+                    <Slider Value="{Binding Settings.MemoryPollMs}" Minimum="50" Maximum="1000" SmallChange="50" />
+
+                    <CheckBox Content="Автоподключение к известным играм"
+                              IsChecked="{Binding Settings.AutoConnectKnownGames}" Margin="0,10,0,4" />
+                </StackPanel>
+            </Border>
+
+            <!-- О ПРОГРАММЕ -->
+            <Border Grid.Row="3" Background="{DynamicResource BgPanelBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    CornerRadius="4" Padding="18" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="О ПРОГРАММЕ" Style="{StaticResource SectionHeader}" />
+                    <TextBlock Text="{Binding Version}" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentCyanBrush}" FontFamily="{DynamicResource HeaderFont}" />
+                    <TextBlock Text="{Binding Build}" FontFamily="{DynamicResource MonoFont}"
+                               Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                    <TextBlock Margin="0,10,0,0" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap">
+                        NEXUS TRAINER — профессиональный игровой трейнер для оффлайн single-player игр.
+                        Поддержка изменений памяти в реальном времени, профили, горячие клавиши, оверлей.
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="СБРОСИТЬ ПО УМОЛЧАНИЮ" Command="{Binding ResetDefaultsCommand}" Margin="0,0,10,0" />
+                <Button Content="СОХРАНИТЬ" Style="{StaticResource AccentButton}" Command="{Binding SaveSettingsCommand}" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

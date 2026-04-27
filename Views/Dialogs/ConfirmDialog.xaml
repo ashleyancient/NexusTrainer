@@ -1,0 +1,33 @@
+<Window x:Class="NexusTrainer.Views.Dialogs.ConfirmDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Подтвердите действие" Height="220" Width="420"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <Border CornerRadius="4" Background="{DynamicResource BgBaseBrush}"
+            BorderBrush="{DynamicResource AccentOrangeBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Background="{DynamicResource BgPanelBrush}" MouseLeftButtonDown="Drag">
+                <TextBlock Text="⚠  ПОДТВЕРЖДЕНИЕ" Margin="14,0"
+                           FontFamily="{DynamicResource HeaderFont}" FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource AccentOrangeBrush}" />
+            </Border>
+
+            <TextBlock Grid.Row="1" x:Name="Message" Margin="20,16" VerticalAlignment="Center"
+                       TextWrapping="Wrap" FontSize="13"
+                       Foreground="{DynamicResource TextPrimaryBrush}" />
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,0,20,16">
+                <Button Content="ОТМЕНА" Margin="0,0,10,0" Click="CancelClick" />
+                <Button Content="ПОДТВЕРДИТЬ" Style="{StaticResource DangerButton}" Click="OkClick" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

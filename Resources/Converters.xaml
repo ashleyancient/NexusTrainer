@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:h="clr-namespace:NexusTrainer.Helpers">
+    <h:BoolToVisibilityConverter x:Key="BoolVis" />
+    <h:NullToVisibilityConverter x:Key="NullVis" />
+    <h:EqualityToBoolConverter x:Key="EqConv" />
+    <h:EqualityToActiveConverter x:Key="EqActive" />
+    <h:BoolToBrushConverter x:Key="BoolToBrush" />
+    <h:LogLevelToColorConverter x:Key="LogLevelColor" />
+    <h:HexAddressConverter x:Key="HexAddr" />
+</ResourceDictionary>

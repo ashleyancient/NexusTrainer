@@ -1,0 +1,97 @@
+<Window x:Class="NexusTrainer.Views.MemoryScannerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NEXUS // Memory Scanner" Height="560" Width="720"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+
+    <Border CornerRadius="4" Background="{DynamicResource BgBaseBrush}"
+            BorderBrush="{DynamicResource AccentCyanBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <Border Background="{DynamicResource BgPanelBrush}" MouseLeftButtonDown="Drag">
+                <Grid>
+                    <TextBlock Text="◈  MEMORY SCANNER" FontFamily="{DynamicResource HeaderFont}"
+                               VerticalAlignment="Center" Margin="14,0"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AccentCyanBrush}" />
+                    <Button Content="✕" HorizontalAlignment="Right"
+                            Style="{StaticResource CloseChromeButton}" Click="CloseClick" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Padding="20,14" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="0,0,0,1">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="ValueBox" Height="34" VerticalContentAlignment="Center" />
+                        <ComboBox Grid.Column="1" SelectedIndex="0" x:Name="TypeBox" Margin="10,0,0,0">
+                            <ComboBoxItem Content="Int32" />
+                            <ComboBoxItem Content="Int64" />
+                            <ComboBoxItem Content="Float" />
+                            <ComboBoxItem Content="Double" />
+                            <ComboBoxItem Content="Byte" />
+                            <ComboBoxItem Content="String" />
+                        </ComboBox>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                            <Button Content="СКАН" Style="{StaticResource AccentButton}" Click="Scan" />
+                            <Button Content="ПОВТ.СКАН" Margin="8,0,0,0" Click="RescanClick" />
+                            <Button Content="СБРОС" Margin="8,0,0,0" Style="{StaticResource DangerButton}" Click="ResetClick" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Введите значение для поиска в памяти подключённой игры. Повторный скан фильтрует найденные адреса."
+                               Style="{StaticResource CaptionText}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Список найденных адресов -->
+            <Border Grid.Row="2" Padding="0" Background="{DynamicResource BgPanelBrush}">
+                <ListView ItemsSource="{Binding Results}" Background="Transparent" BorderThickness="0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="14,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Address}" FontFamily="Consolas"
+                                           Foreground="{DynamicResource AccentCyanBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Type}" FontFamily="Consolas"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Value}" FontFamily="Consolas"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <Button Grid.Column="3" Content="+ В ЧИТЫ" Padding="8,3" FontSize="10" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+
+            <Border Grid.Row="3" Padding="14" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Найдено:" Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="0" Margin="8,0,0,0" x:Name="CountLabel"
+                               FontFamily="Consolas" Foreground="{DynamicResource AccentCyanBrush}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
